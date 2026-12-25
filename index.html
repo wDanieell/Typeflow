@@ -1,0 +1,409 @@
+```html
+<!DOCTYPE html>
+<html lang="es" data-theme="carbon-lime">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TYPEFLOW — Premium Typing Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =====================================================================
+       THEME VARIABLES & DESIGN TOKENS
+       ===================================================================== */
+    :root, [data-theme="carbon-lime"] {
+      --bg: #0f0f11;
+      --surface: #18181b;
+      --surface-hover: #222226;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --text-muted: #71717a;
+      --text-dim: #52525b;
+      --accent: #a3e635;
+      --accent-soft: rgba(163, 230, 53, 0.14);
+      --accent-glow: rgba(163, 230, 53, 0.35);
+      --error: #f87171;
+      --error-bg: rgba(248, 113, 113, 0.15);
+      --warning: #fbbf24;
+      --correct: #f4f4f5;
+    }
+
+    [data-theme="mint-studio"] {
+      --bg: #0c1110;
+      --surface: #131c1a;
+      --surface-hover: #1a2623;
+      --border: #22332f;
+      --text: #ecfdf5;
+      --text-muted: #6b8780;
+      --text-dim: #465d57;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-glow: rgba(52, 211, 153, 0.35);
+      --error: #fb7185;
+      --error-bg: rgba(251, 113, 133, 0.15);
+      --warning: #fcd34d;
+      --correct: #34d399;
+    }
+
+    [data-theme="tokyo-night"] {
+      --bg: #11131e;
+      --surface: #191c2b;
+      --surface-hover: #22263a;
+      --border: #2b3048;
+      --text: #e2e8f0;
+      --text-muted: #6c7696;
+      --text-dim: #48506b;
+      --accent: #7aa2f7;
+      --accent-soft: rgba(122, 162, 247, 0.15);
+      --accent-glow: rgba(122, 162, 247, 0.35);
+      --error: #f7768e;
+      --error-bg: rgba(247, 118, 142, 0.16);
+      --warning: #e0af68;
+      --correct: #c0caf5;
+    }
+
+    [data-theme="amber-studio"] {
+      --bg: #12100d;
+      --surface: #1c1814;
+      --surface-hover: #26211b;
+      --border: #332c24;
+      --text: #fef3c7;
+      --text-muted: #8c7d65;
+      --text-dim: #5e5342;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --accent-glow: rgba(245, 158, 11, 0.35);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.15);
+      --warning: #fbbf24;
+      --correct: #fef3c7;
+    }
+
+    [data-theme="monochrome"] {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface-hover: #1f1f1f;
+      --border: #262626;
+      --text: #fafafa;
+      --text-muted: #737373;
+      --text-dim: #404040;
+      --accent: #e5e5e5;
+      --accent-soft: rgba(229, 229, 229, 0.12);
+      --accent-glow: rgba(229, 229, 229, 0.25);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.16);
+      --warning: #d4d4d4;
+      --correct: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-mono-typing {
+      font-family: var(--typing-font, 'JetBrains Mono', monospace);
+    }
+
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-ghost:hover {
+      color: var(--text);
+      background-color: var(--surface-hover);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #09090b;
+      font-weight: 600;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-accent:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .btn-accent:active { transform: scale(0.97); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+    /* =====================================================================
+       TYPING ENGINE STYLES & CARET
+       ===================================================================== */
+    #typing-viewport {
+      position: relative;
+      height: calc(var(--line-height-px, 44px) * 3.15);
+      overflow: hidden;
+      user-select: none;
+      cursor: text;
+    }
+
+    #words-container {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 0.15em 0.55em;
+      font-size: var(--typing-size, 26px);
+      line-height: 1.65;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .word {
+      position: relative;
+      display: inline-flex;
+      border-bottom: 2px solid transparent;
+    }
+    .word.error-word {
+      border-bottom-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .letter {
+      position: relative;
+      color: var(--text-dim);
+      transition: color 0.08s ease;
+    }
+    .letter.correct {
+      color: var(--correct);
+    }
+    .letter.incorrect {
+      color: var(--error);
+      background-color: var(--error-bg);
+      border-radius: 3px;
+    }
+    .letter.extra {
+      color: var(--error);
+      opacity: 0.78;
+      text-decoration: underline wavy var(--error);
+    }
+
+    #caret {
+      position: absolute;
+      width: 2.5px;
+      height: 1.25em;
+      background-color: var(--accent);
+      border-radius: 99px;
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: 0 0 10px var(--accent-glow);
+      transition: transform var(--caret-speed, 0.08s) cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+    }
+    #caret.block {
+      width: 0.6em;
+      opacity: 0.35;
+      border-radius: 4px;
+    }
+    #caret.underline {
+      width: 0.6em;
+      height: 3px;
+      margin-top: 1.15em;
+    }
+    #caret.blink {
+      animation: caretBlink 1s ease-in-out infinite;
+    }
+    @keyframes caretBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .toast {
+      animation: toastIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    .focus-blur {
+      filter: blur(4px);
+      opacity: 0.45;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- HEADER -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-4">
+    <!-- Left: Logo + Rank Mini Bar -->
+    <div class="flex items-center gap-4">
+      <button onclick="navigate('practice')" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] group-hover:border-[var(--accent)] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17l6-6-6-6"></path>
+            <path d="M12 19h8"></path>
+          </svg>
+        </div>
+        <div class="text-left leading-none">
+          <div class="text-base font-bold tracking-tight text-[var(--text)]">TYPE<span style="color:var(--accent)">FLOW</span></div>
+          <div class="text-[10px] uppercase tracking-widest text-[var(--text-muted)] mt-0.5" id="header-rank-name">Beginner</div>
+        </div>
+      </button>
+
+      <div class="hidden sm:flex flex-col w-28">
+        <div class="flex justify-between text-[10px] text-[var(--text-muted)] mb-1">
+          <span id="header-level-label">Nv. 1</span>
+          <span id="header-xp-label">0/100</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--surface)] overflow-hidden border border-[var(--border)]">
+          <div id="header-xp-bar" class="h-full rounded-full transition-all duration-500" style="width:0%; background:var(--accent)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Navigation Tabs -->
+    <nav class="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface)] border border-[var(--border)] order-3 sm:order-2 w-full sm:w-auto justify-center">
+      <button data-nav="practice" onclick="navigate('practice')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+        <span data-i18n="nav_practice">Práctica</span>
+      </button>
+      <button data-nav="stats" onclick="navigate('stats')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span data-i18n="nav_stats">Estadísticas</span>
+      </button>
+      <button data-nav="progress" onclick="navigate('progress')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span data-i18n="nav_progress">Progreso</span>
+      </button>
+      <button data-nav="ranking" onclick="navigate('ranking')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span data-i18n="nav_ranking">Ranking</span>
+      </button>
+    </nav>
+
+    <!-- Right: Sound, Settings, Profile -->
+    <div class="flex items-center gap-1.5 order-2 sm:order-3">
+      <button id="mute-toggle-btn" onclick="toggleMute()" title="Silenciar / Activar sonido" class="btn-ghost p-2 rounded-lg">
+        <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button onclick="openSettings()" title="Configuración" class="btn-ghost p-2 rounded-lg">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button onclick="openProfileModal()" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors">
+        <div id="header-avatar" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style="background:var(--accent-soft); color:var(--accent)">U</div>
+        <span id="header-username" class="text-xs font-medium hidden md:inline">Usuario</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col justify-center">
+
+    <!-- =================================================================
+         SCREEN 1: PRACTICE (TYPING ENGINE)
+         ================================================================= -->
+    <section id="screen-practice" class="screen fade-in w-full flex flex-col items-center">
+
+      <!-- Mode Selector Bar -->
+      <div class="w-full max-w-4xl flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-10 text-xs">
+        <div class="flex items-center gap-1 flex-wrap justify-center">
+          <button onclick="setMode('time')" data-mode="time" class="mode-btn px-2.5 py-1 rounded-lg font-medium transition-colors">Time</button>
+          <button onclick="setMode('words')" data-mode="words" class="mode-btn px-2.5 py-1 rounded-lg font-medium transition-colors">Words</button>
+          <button onclick="setMode('quote')" data-mode="quote" class="mode-btn px-2.5 py-1 rounded-lg font-medium transition-colors">Quote</button>
+          <button onclick="setMode('zen')" data-mode="zen" class="mode-btn px-2.5 py-1 rounded-lg font-medium transition-colors">Zen</button>
+          <button onclick="setMode('custom')" data-mode="custom" class="mode-btn px-2.5 py-1 rounded-lg font-medium transition-colors">Custom</button>
+          <button onclick="setMode('numbers')" data-mode="numbers" class="mode-btn px-2.5 py-1 rounded-lg font-medium transition-colors">Numbers</button>
+          <button onclick="setMode('punctuation')" data-mode="punctuation" class="mode-btn px-2.5 py-1 rounded-lg font-medium transition-colors">Punctuation</button>
+          <button onclick="setMode('mixed')" data-mode="mixed" class="mode-btn px-2.5 py-1 rounded-lg font-medium transition-colors">Mixed</button>
+        </div>
+        <div class="hidden sm:block w-px h-4 bg-[var(--border)] mx-1"></div>
+        <div id="sub-options" class="flex items-center gap-1"></div>
+        <div class="hidden sm:block w-px h-4 bg-[var(--border)] mx-1"></div>
+        <button onclick="toggleWordLang()" id="word-lang-btn" class="px-2.5 py-1 rounded-lg font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="word-lang-label">Español</span>
+        </button>
+      </div>
+
+      <!-- Active Typing Area -->
+      <div id="typing-stage" class="w-full max-w-4xl flex flex-col items-center">
+        <!-- Big Centered Timer / Counter (Reference Inspired) -->
+        <div class="flex flex-col items-center mb-6">
+          <div id="timer-label" class="text-[11px] uppercase tracking-[0.22em] text-[var(--text-muted)] mb-1">TIMER</div>
+          <div id="timer-display" class="font-mono-typing text-5xl sm:text-6xl font-medium tracking-tight text-[var(--text-muted)] transition-colors">30</div>
+        </div>
+
+        <!-- Live Stats Bar (shows subtly while active) -->
+        <div id="live-stats" class="flex items-center gap-6 mb-5 text-xs font-mono-typing opacity-0 transition-opacity duration-300">
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-[var(--text-muted)]">WPM</span>
+            <span id="live-wpm" class="text-base font-semibold" style="color:var(--accent)">0</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-[var(--text-muted)]">CPM</span>
+            <span id="live-cpm" class="text-base font-semibold text-[var(--text)]">0</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-[var(--text-muted)]" data-i18n="stat_acc">ACC</span>
+            <span id="live-acc" class="text-base font-semibold text-[var(--text)]">100%</span>
+          </div>
+        </div>
+
+        <!-- Hidden Input + Word Viewport -->
+        <div id="typing-box" onclick="focusTypingInput()" class="w-full relative py-3 px-2 sm:px-4 rounded-2xl">
+          <input id="hidden-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                 class="absolute opacity-0 pointer-events-none w-0 h-0" aria-label="Typing input" />
+          <div id="unfocused-overlay" class="hidden absolute inset-0 z-20 flex items-center justify-center rounded-2xl cursor-pointer">
+            <div class="px-4 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text)] shadow-xl flex items-center gap-2">
+              <svg class="w-3.5 h-3.5" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span data-i18n="click_to_focus">Haz clic aquí o presiona una tecla para continuar</span>
+            </div>
+          </div>
+          <div id="typing-viewport" class="font-mono-typing">
+            <div id="caret" class="blink"></div>
+            <div id="words-container"></div>
+          </div>
+        </div>
+
+        <!-- Restart Button -->
+        <div class="mt-8 flex flex-col items-center gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="resetTest(false)" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium flex items-center gap-2 border border-transparent hover:border-[var(--border)]">
+              <svg class="w-3.5 h-3.5" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span data-i18n="btn_restart">Reiniciar</span>
+            </button>
+            <button id="zen-finish-btn" onclick="finishTest()" class="hidden btn-accent px-4 py-2 rounded-xl text-xs flex items-cen
